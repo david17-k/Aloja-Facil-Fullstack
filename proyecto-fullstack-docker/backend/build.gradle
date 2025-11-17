@@ -1,0 +1,70 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.5'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.UQ'
+version = '0.0.1-SNAPSHOT'
+description = ' project for Spring Boot'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'// OpenAPI + Swagger UI
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'com.h2database:h2'
+	// MapStruct para mapeo automático
+	implementation 'org.mapstruct:mapstruct:1.6.3'
+	annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+	//base de datos MariaBD
+	implementation 'org.mariadb.jdbc:mariadb-java-client:3.4.1'
+	//Enviar correos
+	implementation 'org.springframework.boot:spring-boot-starter-mail'
+    // JUnit 5 (incluido en spring-boot-starter-test)
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // Mockito (incluido en spring-boot-starter-test)
+    testImplementation 'org.mockito:mockito-core'
+    testImplementation 'org.mockito:mockito-junit-jupiter'
+
+    // AssertJ para assertions fluidas
+    testImplementation 'org.assertj:assertj-core'
+
+	//Validar Correo Electronico
+	implementation 'commons-validator:commons-validator:1.8.0'
+
+	//Sprint Security
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+	//Jwt
+	implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+}
+test {
+    useJUnitPlatform() // Requerido para JUnit 5
+}
+
+
+
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

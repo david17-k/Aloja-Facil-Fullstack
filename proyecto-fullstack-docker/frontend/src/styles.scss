@@ -1,0 +1,29 @@
+/* Fondo global negro */
+body {
+  background-color: #000000;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #ffffff; /* Texto blanco por defecto */
+}
+
+html {
+  height: 100%;
+  background-color: #000000;
+}
+
+/* Asegurar que todos los componentes tengan fondo negro */
+app-root {
+  display: block;
+  background-color: #000000;
+  min-height: 100vh;
+}
+
+.ng-valid:not(form).ng-touched   {
+    border-left: 10px solid #42A948; /* green */
+  }
+ 
+.ng-invalid:not(form).ng-touched  {
+    border-left: 15px solid #a94442; /* red */
+  }

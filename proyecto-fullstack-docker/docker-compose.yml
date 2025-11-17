@@ -1,0 +1,99 @@
+services:
+
+  # ==========================================
+  # BASE DE DATOS MARIADB
+  # ==========================================
+  mariadb:
+    image: mariadb:10.6
+    container_name: mariadb-db
+
+    environment:
+      MARIADB_ROOT_PASSWORD: alojaFacil123
+      MARIADB_DATABASE: aloja_facil
+      MARIADB_USER: juanc
+      MARIADB_PASSWORD: alojaFacil123
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mariadb-data:/var/lib/mysql
+
+    networks:
+      - app-network
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-palojaFacil123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+    restart: unless-stopped
+
+  # ==========================================
+  # BACKEND SPRING BOOT
+  # ==========================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: spring-backend
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      DATASOURCE_URL: jdbc:mariadb://localhost:3306/aloja_facil
+      DATASOURCE_USERNAME: juanc
+      DATASOURCE_PASSWORD: alojaFacil123
+      JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "true"
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.MariaDBDialect
+
+    depends_on:
+      - mariadb
+
+    networks:
+      - app-network
+
+    restart: unless-stopped
+  
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/api/public/test"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ==========================================
+  # FRONTEND ANGULAR
+  # ==========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: angular-frontend
+
+    ports:
+      - "4200:80"
+
+    depends_on:
+      - backend
+
+    networks:
+      - app-network
+
+    restart: unless-stopped
+
+# ==========================================
+# REDES Y VOLÚMENES (SOLO UNA VEZ AL FINAL)
+# ==========================================
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mariadb-data:
